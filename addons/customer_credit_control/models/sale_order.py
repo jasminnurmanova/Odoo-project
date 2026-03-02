@@ -38,11 +38,11 @@ class SaleOrder(models.Model):
     @api.depends("credit_limit_id", "amount_total", "partner_id")
     def _compute_credit_info(self):
         for order in self:
+            #agar yoq bosa 0
             if not order.credit_limit_id:
                 order.credit_total_due = 0.0
                 order.credit_remaining = 0.0
                 continue
-            # read computed values from limit (stored compute)
             order.credit_total_due = order.credit_limit_id.total_due
             order.credit_remaining = order.credit_limit_id.remaining_credit
 
@@ -50,7 +50,6 @@ class SaleOrder(models.Model):
         for order in self:
             limit = order.credit_limit_id
             if limit:
-                # IMPORTANT: Ensure currencies match (simple version assumes same currency)
                 if limit.currency_id != order.currency_id:
                     raise ValidationError(_(
                         "Currency mismatch: Credit Limit is in %s but the Sale Order is in %s."

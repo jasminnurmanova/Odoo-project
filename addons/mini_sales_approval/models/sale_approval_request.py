@@ -1,7 +1,7 @@
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError
 
-
+#model smart buttonlar
 class SaleApprovalRequest(models.Model):
     _name = "sale.approval.request"
     _description = "Sale Approval Request"
@@ -43,14 +43,12 @@ class SaleApprovalRequest(models.Model):
         return True
 
     def action_approve(self):
-        # only Sales Approval Manager should approve (security handles it)
         for rec in self:
             if rec.state not in ("submitted",):
                 continue
             rec.state = "approved"
             rec.approved_by = self.env.user
 
-            # Auto confirm the sale order if still not confirmed
             order = rec.sale_order_id
             if order.state in ("draft", "sent"):
                 order.with_context(skip_approval_check=True).action_confirm()

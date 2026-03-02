@@ -1,7 +1,6 @@
 from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError
 
-
 class CustomerCreditLimit(models.Model):
     _name = "customer.credit.limit"
     _description = "Customer Credit Limit"
@@ -35,7 +34,6 @@ class CustomerCreditLimit(models.Model):
                 ("amount_residual", ">", 0),
                 ("partner_id", "child_of", commercial.id),
             ])
-            # NOTE: This sums amount_residual as-is. If you need multi-currency conversion, add conversion here.
             rec.total_due = sum(moves.mapped("amount_residual"))
 
     @api.depends("credit_limit", "total_due")
